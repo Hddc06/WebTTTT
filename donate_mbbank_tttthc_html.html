@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - MBBank (tttthc.html)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        mb: {
+                            primary: '#141ed2',
+                            dark: '#0033a1',
+                            deep: '#0a1275',
+                            light: '#eef2ff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-mb-primary selection:text-white">
+
+    <!-- Thanh tiêu đề trên cùng phong cách MBBank -->
+    <header class="bg-gradient-to-r from-mb-dark via-mb-primary to-blue-600 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <!-- Biểu tượng ngôi sao cách điệu MBBank -->
+                <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shadow-inner">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2l2.4 7.4h7.6l-6.15 4.47 2.35 7.43L12 16.84l-6.2 4.46 2.35-7.43L2 9.4h7.6L12 2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">Cổng Ủng Hộ & Chuyển Khoản</h1>
+                    <p class="text-xs sm:text-sm text-blue-100 font-medium">MBBank • Ngân hàng TMCP Quân Đội</p>
+                </div>
+            </div>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-semibold tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                VietQR 24/7
+            </span>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+
+            <!-- Cột trái: Thông tin tài khoản & Nhập số tiền -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- Thẻ thông tin tài khoản cố định -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="px-5 sm:px-6 py-4 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+                        <h2 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-mb-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                            </svg>
+                            Thông tin tài khoản nhận
+                        </h2>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-mb-light text-mb-primary">
+                            MBBank
+                        </span>
+                    </div>
+
+                    <div class="p-5 sm:p-6 space-y-4">
+                        <!-- Ngân hàng -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 pb-3 border-b border-slate-100">
+                            <span class="text-sm text-slate-500 font-medium">Ngân hàng</span>
+                            <span class="text-sm sm:text-base font-bold text-slate-900">MBBank (Ngân hàng Quân Đội)</span>
+                        </div>
+
+                        <!-- Số tài khoản + Nút sao chép -->
+                        <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm text-slate-500 font-medium mb-0.5">Số tài khoản</p>
+                                <p id="accountNumberText" class="text-xl sm:text-2xl font-extrabold tracking-wider text-mb-primary select-all">019062006</p>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="copyText('019062006', 'Đã sao chép số tài khoản!')"
+                                class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-mb-light hover:bg-blue-100 active:scale-95 text-mb-primary font-semibold text-sm transition-all cursor-pointer border border-blue-200/70"
+                                aria-label="Sao chép số tài khoản"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                <span>Sao chép</span>
+                            </button>
+                        </div>
+
+                        <!-- Nội dung chuyển khoản + Nút sao chép -->
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm text-slate-500 font-medium mb-0.5">Nội dung chuyển khoản</p>
+                                <p id="transferContentText" class="text-base sm:text-lg font-bold text-slate-900 select-all">donate</p>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="copyText('donate', 'Đã sao chép nội dung chuyển khoản!')"
+                                class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-semibold text-sm transition-all cursor-pointer border border-slate-200"
+                                aria-label="Sao chép nội dung chuyển khoản"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                </svg>
+                                <span>Sao chép</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Thẻ chọn số tiền tạo mã QR -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 space-y-5">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-mb-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Tạo mã QR theo số tiền tùy chọn
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Nhập số tiền hoặc chọn nhanh mệnh giá bên dưới để tự động điền khi quét QR.</p>
+                    </div>
+
+                    <!-- Ô nhập số tiền -->
+                    <div>
+                        <label for="amountInput" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-2">
+                            Số tiền ủng hộ (VNĐ)
+                        </label>
+                        <div class="relative">
+                            <input
+                                type="text"
+                                id="amountInput"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                placeholder="Để trống nếu muốn tự nhập trên app..."
+                                class="w-full pl-4 pr-16 py-3.5 rounded-xl border border-slate-300 focus:border-mb-primary focus:ring-4 focus:ring-mb-primary/15 outline-none text-base sm:text-lg font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 transition-all"
+                            >
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400 pointer-events-none">
+                                VNĐ
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Các nút chọn nhanh mệnh giá -->
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2.5">Chọn nhanh mệnh giá</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="quickAmounts">
+                            <button type="button" data-amount="20000" class="quick-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-mb-light hover:border-mb-primary/40 hover:text-mb-primary text-sm font-semibold text-slate-700 transition-all active:scale-95 cursor-pointer">
+                                20.000đ
+                            </button>
+                            <button type="button" data-amount="50000" class="quick-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-mb-light hover:border-mb-primary/40 hover:text-mb-primary text-sm font-semibold text-slate-700 transition-all active:scale-95 cursor-pointer">
+                                50.000đ
+                            </button>
+                            <button type="button" data-amount="100000" class="quick-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-mb-light hover:border-mb-primary/40 hover:text-mb-primary text-sm font-semibold text-slate-700 transition-all active:scale-95 cursor-pointer">
+                                100.000đ
+                            </button>
+                            <button type="button" data-amount="200000" class="quick-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-mb-light hover:border-mb-primary/40 hover:text-mb-primary text-sm font-semibold text-slate-700 transition-all active:scale-95 cursor-pointer">
+                                200.000đ
+                            </button>
+                            <button type="button" data-amount="500000" class="quick-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-mb-light hover:border-mb-primary/40 hover:text-mb-primary text-sm font-semibold text-slate-700 transition-all active:scale-95 cursor-pointer">
+                                500.000đ
+                            </button>
+                            <button type="button" data-amount="0" class="quick-btn px-3 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-sm font-semibold text-rose-600 transition-all active:scale-95 cursor-pointer">
+                                Tùy ý (Xóa)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Nút tạo mã QR -->
+                    <button
+                        type="button"
+                        id="generateQrBtn"
+                        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-mb-dark to-mb-primary hover:from-mb-deep hover:to-mb-dark text-white font-bold text-base shadow-md shadow-mb-primary/25 hover:shadow-lg active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                        </svg>
+                        <span>Tạo mã QR</span>
+                    </button>
+                </section>
+            </div>
+
+            <!-- Cột phải: Hiển thị mã QR -->
+            <div class="lg:col-span-5">
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 flex flex-col items-center text-center sticky top-6">
+                    <div class="w-full flex items-center justify-between mb-4">
+                        <span class="text-sm font-bold text-slate-800">Mã QR Chuyển Khoản</span>
+                        <span id="qrStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Sẵn sàng quét
+                        </span>
+                    </div>
+
+                    <!-- Khung hiển thị ảnh QR với hiệu ứng loading -->
+                    <div class="relative w-full max-w-[320px] aspect-[4/5] bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-center overflow-hidden p-2 shadow-inner">
+                        <!-- Lớp Loading -->
+                        <div id="qrLoader" class="absolute inset-0 bg-white/90 backdrop-blur-xs flex flex-col items-center justify-center gap-3 z-10 transition-opacity duration-200">
+                            <div class="w-10 h-10 border-4 border-mb-light border-t-mb-primary rounded-full animate-spin"></div>
+                            <p class="text-xs font-semibold text-slate-500">Đang tạo mã VietQR...</p>
+                        </div>
+
+                        <!-- Ảnh QR -->
+                        <img
+                            id="qrImage"
+                            src="https://img.vietqr.io/image/MB-019062006-compact2.png?addInfo=donate"
+                            alt="Mã VietQR MBBank 019062006"
+                            class="w-full h-full object-contain rounded-xl transition-opacity duration-300"
+                        >
+                    </div>
+
+                    <!-- Tóm tắt số tiền đang hiển thị trên QR -->
+                    <div class="mt-4 w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-100 text-sm">
+                        <div class="flex items-center justify-between text-slate-600">
+                            <span>Số tiền trên QR:</span>
+                            <span id="qrAmountDisplay" class="font-bold text-mb-primary">Tùy ý người gửi</span>
+                        </div>
+                        <div class="flex items-center justify-between text-slate-600 mt-1">
+                            <span>Nội dung:</span>
+                            <span class="font-bold text-slate-800">donate</span>
+                        </div>
+                    </div>
+
+                    <!-- Nút Tải xuống & Mở ảnh QR -->
+                    <div class="mt-4 w-full grid grid-cols-2 gap-3">
+                        <button
+                            type="button"
+                            id="downloadQrBtn"
+                            class="py-2.5 px-3 rounded-xl bg-mb-light hover:bg-blue-100 text-mb-primary font-semibold text-sm transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer border border-blue-200/70"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            <span>Tải ảnh QR</span>
+                        </button>
+                        <a
+                            id="openQrLink"
+                            href="https://img.vietqr.io/image/MB-019062006-compact2.png?addInfo=donate"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-all active:scale-95 flex items-center justify-center gap-1.5 border border-slate-200"
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                            <span>Mở tab mới</span>
+                        </a>
+                    </div>
+
+                    <p class="text-xs text-slate-400 mt-4 leading-relaxed">
+                        Hỗ trợ quét bằng ứng dụng MBBank, tất cả các ngân hàng tại Việt Nam và ví điện tử (MoMo, ZaloPay...).
+                    </p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chân trang -->
+    <footer class="py-5 text-center text-xs text-slate-400 border-t border-slate-200/70 bg-white mt-auto">
+        <p>Cảm ơn bạn đã ủng hộ! • Thanh toán nhanh qua chuẩn VietQR (MBBank - 019062006)</p>
+    </footer>
+
+    <!-- Thông báo Toast -->
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium max-w-[90vw]"
+    >
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toastMessage">Đã sao chép!</span>
+    </div>
+
+    <script>
+        // Cấu hình thông tin tài khoản cố định
+        const BANK_ID = 'MB';
+        const ACCOUNT_NO = '019062006';
+        const TRANSFER_CONTENT = 'donate';
+        const TEMPLATE = 'compact2';
+
+        // Tham chiếu các phần tử DOM
+        const amountInput = document.getElementById('amountInput');
+        const generateQrBtn = document.getElementById('generateQrBtn');
+        const qrImage = document.getElementById('qrImage');
+        const qrLoader = document.getElementById('qrLoader');
+        const qrAmountDisplay = document.getElementById('qrAmountDisplay');
+        const qrStatusBadge = document.getElementById('qrStatusBadge');
+        const downloadQrBtn = document.getElementById('downloadQrBtn');
+        const openQrLink = document.getElementById('openQrLink');
+        const quickButtons = document.querySelectorAll('.quick-btn');
+        const toastEl = document.getElementById('toast');
+        const toastMessageEl = document.getElementById('toastMessage');
+
+        let currentQrUrl = buildQrUrl(0);
+        let toastTimeout = null;
+
+        /**
+         * Hiển thị thông báo Toast mượt mà
+         */
+        function showToast(message) {
+            toastMessageEl.textContent = message;
+            toastEl.classList.remove('translate-y-20', 'opacity-0');
+            toastEl.classList.add('translate-y-0', 'opacity-100');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.remove('translate-y-0', 'opacity-100');
+                toastEl.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        /**
+         * Sao chép văn bản vào clipboard (hỗ trợ fallback bằng execCommand cho môi trường iframe)
+         */
+        function copyText(text, successMessage) {
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.top = '-9999px';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                textarea.select();
+                textarea.setSelectionRange(0, 99999);
+
+                const copied = document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                if (copied) {
+                    showToast(successMessage);
+                    return;
+                }
+            } catch (err) {
+                console.error('Fallback copy failed:', err);
+            }
+
+            // Thử Clipboard API nếu execCommand không thành công
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMessage))
+                    .catch(() => showToast('Không thể sao chép tự động, vui lòng bôi đen và copy thủ công.'));
+            } else {
+                showToast('Không thể sao chép tự động, vui lòng bôi đen và copy thủ công.');
+            }
+        }
+
+        /**
+         * Định dạng số nguyên thành chuỗi có dấu chấm phân tách hàng nghìn (ví dụ: 50000 -> "50.000")
+         */
+        function formatNumberWithDots(numStr) {
+            const digitsOnly = String(numStr).replace(/\D/g, '');
+            if (!digitsOnly) return '';
+            // Bỏ số 0 ở đầu nếu có nhiều chữ số
+            const cleaned = digitsOnly.replace(/^0+/, '') || '0';
+            if (cleaned === '0') return '';
+            return cleaned.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        /**
+         * Lấy giá trị số nguyên từ ô input
+         */
+        function getRawAmount() {
+            const digits = amountInput.value.replace(/\D/g, '');
+            return digits ? parseInt(digits, 10) : 0;
+        }
+
+        /**
+         * Tạo URL VietQR theo số tiền
+         */
+        function buildQrUrl(amount) {
+            const baseUrl = `https://img.vietqr.io/image/${BANK_ID}-${ACCOUNT_NO}-${TEMPLATE}.png`;
+            const params = new URLSearchParams();
+            if (amount && amount > 0) {
+                params.set('amount', String(amount));
+            }
+            params.set('addInfo', TRANSFER_CONTENT);
+            return `${baseUrl}?${params.toString()}`;
+        }
+
+        /**
+         * Cập nhật trạng thái active cho các nút chọn nhanh
+         */
+        function highlightQuickButton(amount) {
+            quickButtons.forEach((btn) => {
+                const btnVal = parseInt(btn.getAttribute('data-amount'), 10);
+                if (btnVal > 0 && btnVal === amount) {
+                    btn.classList.add('bg-mb-primary', 'text-white', 'border-mb-primary');
+                    btn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+                } else if (btnVal > 0) {
+                    btn.classList.remove('bg-mb-primary', 'text-white', 'border-mb-primary');
+                    btn.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+                }
+            });
+        }
+
+        /**
+         * Cập nhật hình ảnh mã QR kèm hiệu ứng loading
+         */
+        function updateQrCode(showNotification = false) {
+            const amount = getRawAmount();
+            const newUrl = buildQrUrl(amount);
+            currentQrUrl = newUrl;
+
+            // Cập nhật text tóm tắt & link mở tab mới
+            openQrLink.href = newUrl;
+            if (amount > 0) {
+                qrAmountDisplay.textContent = `${formatNumberWithDots(amount)} VNĐ`;
+            } else {
+                qrAmountDisplay.textContent = 'Tùy ý người gửi';
+            }
+
+            highlightQuickButton(amount);
+
+            // Hiển thị loading
+            qrLoader.classList.remove('opacity-0', 'pointer-events-none');
+            qrStatusBadge.textContent = 'Đang tải...';
+            qrStatusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+
+            // Tạo ảnh tạm để tải trước mượt mà
+            const tempImg = new Image();
+            tempImg.onload = () => {
+                qrImage.src = newUrl;
+                qrLoader.classList.add('opacity-0', 'pointer-events-none');
+                qrStatusBadge.textContent = 'Sẵn sàng quét';
+                qrStatusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+                if (showNotification) {
+                    showToast(amount > 0
+                        ? `Đã tạo mã QR cho ${formatNumberWithDots(amount)}đ!`
+                        : 'Đã tạo mã QR số tiền tùy ý!'
+                    );
+                }
+            };
+            tempImg.onerror = () => {
+                qrLoader.classList.add('opacity-0', 'pointer-events-none');
+                qrImage.src = 'https://placehold.co/400x500/eef2ff/141ed2?text=Khong+tai+duoc+QR';
+                qrStatusBadge.textContent = 'Lỗi tải ảnh';
+                qrStatusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+                showToast('Không thể tải ảnh QR, vui lòng kiểm tra kết nối mạng.');
+            };
+            tempImg.src = newUrl;
+        }
+
+        // Lắng nghe sự kiện nhập số tiền để định dạng dấu chấm hàng nghìn
+        amountInput.addEventListener('input', (e) => {
+            const formatted = formatNumberWithDots(e.target.value);
+            e.target.value = formatted;
+            highlightQuickButton(getRawAmount());
+        });
+
+        // Nhấn Enter trong ô nhập số tiền để tạo QR ngay
+        amountInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                updateQrCode(true);
+            }
+        });
+
+        // Lắng nghe các nút chọn nhanh mệnh giá
+        quickButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const val = parseInt(btn.getAttribute('data-amount'), 10);
+                if (val === 0) {
+                    amountInput.value = '';
+                } else {
+                    amountInput.value = formatNumberWithDots(val);
+                }
+                updateQrCode(true);
+            });
+        });
+
+        // Nút "Tạo mã QR"
+        generateQrBtn.addEventListener('click', () => {
+            updateQrCode(true);
+        });
+
+        // Nút "Tải ảnh QR" (ưu tiên tải trực tiếp dạng file, fallback mở tab mới nếu CORS chặn)
+        downloadQrBtn.addEventListener('click', async () => {
+            try {
+                showToast('Đang chuẩn bị tải ảnh QR...');
+                const response = await fetch(currentQrUrl);
+                if (!response.ok) throw new Error('Network error');
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+
+                const link = document.createElement('a');
+                const amount = getRawAmount();
+                link.href = blobUrl;
+                link.download = amount > 0
+                    ? `VietQR-MBBank-${ACCOUNT_NO}-${amount}d.png`
+                    : `VietQR-MBBank-${ACCOUNT_NO}.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(blobUrl);
+                showToast('Đã tải xuống ảnh QR!');
+            } catch (err) {
+                // Nếu trình duyệt chặn tải chéo nguồn (CORS), mở ảnh ở tab mới để người dùng lưu
+                window.open(currentQrUrl, '_blank', 'noopener,noreferrer');
+                showToast('Đã mở ảnh QR ở tab mới để bạn lưu lại!');
+            }
+        });
+
+        // Ẩn loader khi ảnh mặc định ban đầu tải xong
+        qrImage.addEventListener('load', () => {
+            qrLoader.classList.add('opacity-0', 'pointer-events-none');
+        });
+        qrImage.addEventListener('error', () => {
+            qrLoader.classList.add('opacity-0', 'pointer-events-none');
+            qrImage.src = 'https://placehold.co/400x500/eef2ff/141ed2?text=Khong+tai+duoc+QR';
+        });
+
+        // Kiểm tra nếu ảnh đã được cache sẵn khi tải trang
+        if (qrImage.complete && qrImage.naturalWidth > 0) {
+            qrLoader.classList.add('opacity-0', 'pointer-events-none');
+        }
+    </script>
+</body>
+</html>
